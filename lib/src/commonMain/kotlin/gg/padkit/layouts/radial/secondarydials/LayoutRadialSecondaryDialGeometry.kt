@@ -33,8 +33,10 @@ internal object LayoutRadialSecondaryDialGeometry {
     ): Offset {
         val angle = -(parentData.positionInDegrees).toRadians()
         val scale = parentData.scale
-        val distance = 0.5f * (primaryDialSize + baseSecondaryDialSize * scale)
-        return primaryDialCenter + Offset(cos(angle), sin(angle)) * distance
+        val secondaryDialSize = baseSecondaryDialSize * scale
+        val distance = 0.5f * (primaryDialSize + secondaryDialSize) + parentData.distance * secondaryDialSize
+        val offset = Offset(parentData.offset.x, -parentData.offset.y) * secondaryDialSize
+        return primaryDialCenter + Offset(cos(angle), sin(angle)) * distance + offset
     }
 
     /** Returns the Rect representing the whole layout with the primary dial centered in 0,0. */

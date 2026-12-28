@@ -17,7 +17,11 @@
 
 package gg.padkit.layouts.radial.secondarydials
 
+import androidx.compose.ui.geometry.Offset
+
 internal data class LayoutRadialSecondaryDialProperties(
     val positionInDegrees: Float = 0f,
     val scale: Float = 1f,
+    val distance: Float = 0f,
+    val offset: Offset = Offset.Zero,
 )

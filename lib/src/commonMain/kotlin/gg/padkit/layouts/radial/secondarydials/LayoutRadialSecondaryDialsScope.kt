@@ -19,6 +19,9 @@ package gg.padkit.layouts.radial.secondarydials
 
 import androidx.compose.foundation.layout.LayoutScopeMarker
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.layout.ParentDataModifier
+import androidx.compose.ui.unit.Density
 
 /**
  * A scope for composables that can be placed in a circle around a central composable.
@@ -47,4 +50,33 @@ class LayoutRadialSecondaryDialsScope {
         this.then(
             LayoutRadialSecondaryDialScaleModifier(scale),
         )
+
+    /**
+     * Moves the composable along its radial direction.
+     *
+     * @param distance Distance in scaled secondary dial diameters. Positive values move outward.
+     */
+    fun Modifier.radialDistance(distance: Float): Modifier =
+        this.then(RadialDistanceModifier(distance))
+
+    /**
+     * Offsets the composable in scaled secondary dial diameters.
+     *
+     * @param x Horizontal offset, positive to the right.
+     * @param y Vertical offset, positive upwards.
+     */
+    fun Modifier.radialOffset(x: Float = 0f, y: Float = 0f): Modifier =
+        this.then(RadialOffsetModifier(Offset(x, y)))
+}
+
+private class RadialDistanceModifier(private val distance: Float) : ParentDataModifier {
+    override fun Density.modifyParentData(parentData: Any?): Any =
+        ((parentData as? LayoutRadialSecondaryDialProperties) ?: LayoutRadialSecondaryDialProperties())
+            .copy(distance = distance)
+}
+
+private class RadialOffsetModifier(private val offset: Offset) : ParentDataModifier {
+    override fun Density.modifyParentData(parentData: Any?): Any =
+        ((parentData as? LayoutRadialSecondaryDialProperties) ?: LayoutRadialSecondaryDialProperties())
+            .copy(offset = offset)
 }
