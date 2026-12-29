@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.layout.ParentDataModifier
 import androidx.compose.ui.unit.Density
+import gg.padkit.PadKitScope
 
 /**
  * A scope for composables that can be placed in a circle around a central composable.
@@ -29,35 +30,36 @@ import androidx.compose.ui.unit.Density
  * @see gg.padkit.layouts.radial.LayoutRadial
  */
 @LayoutScopeMarker
-class LayoutRadialSecondaryDialsScope {
+class LayoutRadialSecondaryDialsScope internal constructor(
+    internal val padKitScope: PadKitScope,
+) {
     /**
      * Sets the position of the composable in the circle, in degrees.
      *
      * @param angleInDegrees The angle in degrees, where 0 is to the right, 90 is up, 180 is to
      * the left, and 270 is down.
      */
-    fun Modifier.radialPosition(angleInDegrees: Float) =
-        this.then(
-            LayoutRadialSecondaryDialPositionModifier(angleInDegrees),
-        )
+    fun Modifier.radialPosition(angleInDegrees: Float): Modifier {
+        return this.then(LayoutRadialSecondaryDialPositionModifier(angleInDegrees))
+    }
 
     /**
      * Sets the scale of the composable relative to the other secondary dials.
      *
      * @param scale The scale of the composable.
      */
-    fun Modifier.radialScale(scale: Float) =
-        this.then(
-            LayoutRadialSecondaryDialScaleModifier(scale),
-        )
+    fun Modifier.radialScale(scale: Float): Modifier {
+        return this.then(LayoutRadialSecondaryDialScaleModifier(scale))
+    }
 
     /**
      * Moves the composable along its radial direction.
      *
      * @param distance Distance in scaled secondary dial diameters. Positive values move outward.
      */
-    fun Modifier.radialDistance(distance: Float): Modifier =
-        this.then(RadialDistanceModifier(distance))
+    fun Modifier.radialDistance(distance: Float): Modifier {
+        return this.then(RadialDistanceModifier(distance))
+    }
 
     /**
      * Offsets the composable in scaled secondary dial diameters.
@@ -65,18 +67,30 @@ class LayoutRadialSecondaryDialsScope {
      * @param x Horizontal offset, positive to the right.
      * @param y Vertical offset, positive upwards.
      */
-    fun Modifier.radialOffset(x: Float = 0f, y: Float = 0f): Modifier =
-        this.then(RadialOffsetModifier(Offset(x, y)))
+    fun Modifier.radialOffset(
+        x: Float = 0f,
+        y: Float = 0f,
+    ): Modifier {
+        return this.then(RadialOffsetModifier(Offset(x, y)))
+    }
 }
 
 private class RadialDistanceModifier(private val distance: Float) : ParentDataModifier {
-    override fun Density.modifyParentData(parentData: Any?): Any =
-        ((parentData as? LayoutRadialSecondaryDialProperties) ?: LayoutRadialSecondaryDialProperties())
+    override fun Density.modifyParentData(parentData: Any?): Any {
+        return ((parentData as? LayoutRadialSecondaryDialProperties) ?: LayoutRadialSecondaryDialProperties())
             .copy(distance = distance)
+    }
 }
 
 private class RadialOffsetModifier(private val offset: Offset) : ParentDataModifier {
-    override fun Density.modifyParentData(parentData: Any?): Any =
-        ((parentData as? LayoutRadialSecondaryDialProperties) ?: LayoutRadialSecondaryDialProperties())
+    override fun Density.modifyParentData(parentData: Any?): Any {
+        return ((parentData as? LayoutRadialSecondaryDialProperties) ?: LayoutRadialSecondaryDialProperties())
             .copy(offset = offset)
+    }
+}
+
+internal class AngularButtonModifier(private val data: AngularButtonData) : ParentDataModifier {
+    override fun Density.modifyParentData(parentData: Any?): Any {
+        return ((parentData as? LayoutRadialSecondaryDialProperties) ?: LayoutRadialSecondaryDialProperties()).copy(angularButton = data)
+    }
 }

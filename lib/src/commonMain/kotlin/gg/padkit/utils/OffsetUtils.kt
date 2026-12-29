@@ -46,4 +46,6 @@ internal fun Offset.ifUnspecified(producer: () -> Offset): Offset {
     return if (this.isUnspecified) producer() else this
 }
 
-internal fun Offset.min() = minOf(this.x, this.y)
+internal fun Offset.min(): Float {
+    return minOf(this.x, this.y)
+}

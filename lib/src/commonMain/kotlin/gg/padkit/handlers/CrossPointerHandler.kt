@@ -18,6 +18,7 @@
 package gg.padkit.handlers
 
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import gg.padkit.anchors.Anchor
 import gg.padkit.ids.Id
 import gg.padkit.inputstate.InputState
@@ -31,6 +32,13 @@ internal class CrossPointerHandler(
         DOWN,
         LEFT,
         RIGHT,
+    }
+
+    override fun isInside(
+        position: Offset,
+        boundingBoxSize: Size,
+    ): Boolean {
+        return position.getDistanceSquared() <= 1f
     }
 
     override fun handle(
@@ -61,6 +69,7 @@ internal class CrossPointerHandler(
             }
             else -> {
                 val firstPointer = pointers.first()
+
                 Result(
                     inputState.setDiscreteDirection(directionId, findCloserState(firstPointer)),
                     setOf(firstPointer.pointerId),

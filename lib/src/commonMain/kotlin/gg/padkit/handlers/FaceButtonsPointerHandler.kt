@@ -18,6 +18,7 @@
 package gg.padkit.handlers
 
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import gg.padkit.anchors.Anchor
 import gg.padkit.ids.Id
 import gg.padkit.inputstate.InputState
@@ -33,6 +34,13 @@ internal class FaceButtonsPointerHandler(
         anchors
             .flatMap { it.buttons }
             .toSet()
+
+    override fun isInside(
+        position: Offset,
+        boundingBoxSize: Size,
+    ): Boolean {
+        return position.getDistanceSquared() <= 1f
+    }
 
     override fun handle(
         pointers: List<Pointer>,

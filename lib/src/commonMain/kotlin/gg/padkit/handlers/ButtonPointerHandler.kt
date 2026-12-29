@@ -17,11 +17,20 @@
 
 package gg.padkit.handlers
 
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import gg.padkit.ids.Id
 import gg.padkit.inputstate.InputState
 import gg.padkit.inputstate.setDigitalKeyIfPressed
 
 internal class ButtonPointerHandler(private val buttonId: Id.Key) : PointerHandler {
+    override fun isInside(
+        position: Offset,
+        boundingBoxSize: Size,
+    ): Boolean {
+        return position.getDistanceSquared() <= 1f
+    }
+
     override fun handle(
         pointers: List<Pointer>,
         inputState: InputState,

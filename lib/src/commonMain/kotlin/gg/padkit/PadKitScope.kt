@@ -73,7 +73,9 @@ class PadKitScope {
 
     private fun getHandlerAtPosition(position: Offset): PointerHandler? {
         return handlers.values
-            .firstOrNull { it.rect.contains(position) }
+            .firstOrNull {
+                it.rect.contains(position) && it.pointerHandler.isInside(position.relativeToCenter(it.rect), it.rect.size)
+            }
             ?.pointerHandler
     }
 
@@ -109,11 +111,6 @@ class PadKitScope {
                                 it.pointerId,
                                 it.position.relativeToCenter(handler.rect),
                             )
-                        }
-                        .filter { pointer ->
-                            val isClose = pointer.position.getDistanceSquared() <= 1f
-                            val isTracked = handler.trackedIds.contains(pointer.pointerId)
-                            isClose || isTracked
                         }
 
                 val (updatedState, updatedTrackedIndices) =

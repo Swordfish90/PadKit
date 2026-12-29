@@ -17,9 +17,16 @@
 
 package gg.padkit.handlers
 
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import gg.padkit.inputstate.InputState
 
 internal interface PointerHandler {
+    fun isInside(
+        position: Offset,
+        boundingBoxSize: Size,
+    ): Boolean
+
     fun handle(
         pointers: List<Pointer>,
         inputState: InputState,

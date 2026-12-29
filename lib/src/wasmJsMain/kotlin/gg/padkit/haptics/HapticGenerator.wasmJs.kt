@@ -26,4 +26,6 @@ private object BrowserHapticGenerator : HapticGenerator {
 }
 
 @Composable
-internal actual fun rememberHapticGenerator(): HapticGenerator = BrowserHapticGenerator
+internal actual fun rememberHapticGenerator(): HapticGenerator {
+    return BrowserHapticGenerator
+}

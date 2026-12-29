@@ -19,24 +19,27 @@ package gg.padkit.layouts.radial.secondarydials
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import gg.padkit.geometry.AngularButtonGeometry
 import gg.padkit.utils.GeometryUtils
-import gg.padkit.utils.GeometryUtils.toRadians
-import kotlin.math.cos
-import kotlin.math.sin
 
 internal object LayoutRadialSecondaryDialGeometry {
-    fun findSecondaryDialCenterPosition(
-        parentData: LayoutRadialSecondaryDialProperties,
+    fun findSecondaryDialBounds(
+        properties: LayoutRadialSecondaryDialProperties,
         primaryDialSize: Float,
         baseSecondaryDialSize: Float,
-        primaryDialCenter: Offset,
-    ): Offset {
-        val angle = -(parentData.positionInDegrees).toRadians()
-        val scale = parentData.scale
-        val secondaryDialSize = baseSecondaryDialSize * scale
-        val distance = 0.5f * (primaryDialSize + secondaryDialSize) + parentData.distance * secondaryDialSize
-        val offset = Offset(parentData.offset.x, -parentData.offset.y) * secondaryDialSize
-        return primaryDialCenter + Offset(cos(angle), sin(angle)) * distance + offset
+        primaryCenter: Offset,
+    ): Rect {
+        val diameter = baseSecondaryDialSize * properties.scale
+        val radius = 0.5f * (primaryDialSize + diameter) + properties.distance * diameter
+        val offset = Offset(properties.offset.x, -properties.offset.y) * diameter
+        return AngularButtonGeometry
+            .bounds(
+                angle = properties.positionInDegrees,
+                spread = (properties.angularButton?.spread ?: 0f),
+                radius = radius,
+                endRadius = diameter / 2f,
+            )
+            .translate(primaryCenter + offset)
     }
 
     /** Returns the Rect representing the whole layout with the primary dial centered in 0,0. */
@@ -47,15 +50,7 @@ internal object LayoutRadialSecondaryDialGeometry {
         val secondaryDialsRectangles =
             secondaryDialMeasurablesParentData
                 .map { parentData ->
-                    val position =
-                        findSecondaryDialCenterPosition(
-                            parentData,
-                            1f,
-                            secondaryDialBaseScale,
-                            Offset(0f, 0f),
-                        )
-
-                    Rect(center = position, radius = secondaryDialBaseScale * parentData.scale / 2f)
+                    findSecondaryDialBounds(parentData, 1f, secondaryDialBaseScale, Offset.Zero)
                 }
 
         val primaryRect = Rect(-0.5f, -0.5f, +0.5f, +0.5f)

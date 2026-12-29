@@ -17,15 +17,13 @@
 
 package gg.padkit.ui
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
 
 /**
  * The default background for a control.
@@ -33,18 +31,13 @@ import androidx.compose.ui.Modifier
  * @param modifier The modifier to be applied to the background.
  */
 @Composable
-fun DefaultControlBackground(modifier: Modifier = Modifier) {
-    Box(
+fun DefaultControlBackground(
+    modifier: Modifier = Modifier,
+    shape: Shape = CircleShape,
+) {
+    Surface(
         modifier = modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center,
-    ) {
-        Surface(
-            modifier =
-                modifier
-                    .aspectRatio(1f)
-                    .fillMaxSize(),
-            shape = CircleShape,
-            color = MaterialTheme.colorScheme.surfaceVariant,
-        ) { }
-    }
+        shape = shape,
+        color = MaterialTheme.colorScheme.surfaceVariant,
+    ) { }
 }

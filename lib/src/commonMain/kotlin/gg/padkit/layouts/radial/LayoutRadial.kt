@@ -29,10 +29,10 @@ import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.round
 import gg.padkit.PadKitScope
+import gg.padkit.geometry.AngularButtonGeometry
 import gg.padkit.layouts.radial.secondarydials.LayoutRadialSecondaryDialGeometry
 import gg.padkit.layouts.radial.secondarydials.LayoutRadialSecondaryDialProperties
 import gg.padkit.layouts.radial.secondarydials.LayoutRadialSecondaryDialsScope
@@ -61,7 +61,7 @@ fun PadKitScope.LayoutRadial(
     primaryDial: @Composable () -> Unit,
     secondaryDials: @Composable LayoutRadialSecondaryDialsScope.() -> Unit,
 ) {
-    val scope = remember { LayoutRadialSecondaryDialsScope() }
+    val scope = remember(this) { LayoutRadialSecondaryDialsScope(this) }
 
     Layout(
         modifier = modifier,
@@ -170,22 +170,36 @@ private fun placeSecondaryDials(
     val placeables =
         secondaryMeasurables.mapIndexed { index, measurable ->
             val parentData = secondaryParentData[index]
-            val size = (secondaryDialSize * parentData.scale).roundToInt()
-            val childConstraints = Constraints.fixed(size, size)
+            parentData.angularButton?.let { angular ->
+                val diameter = secondaryDialSize * parentData.scale
+                val radius = 0.5f * (primaryDialSize + diameter) + parentData.distance * diameter
+                angular.geometry = AngularButtonGeometry(parentData.positionInDegrees, angular.spread, radius / diameter)
+            }
+            val bounds =
+                LayoutRadialSecondaryDialGeometry.findSecondaryDialBounds(
+                    parentData,
+                    primaryDialSize.toFloat(),
+                    secondaryDialSize,
+                    Offset.Zero,
+                )
+            val childConstraints =
+                Constraints.fixed(
+                    bounds.width.roundToInt(),
+                    bounds.height.roundToInt(),
+                )
             measurable.measure(childConstraints)
         }
 
     return {
         placeables.forEachIndexed { index, placeable ->
-            val position =
-                LayoutRadialSecondaryDialGeometry.findSecondaryDialCenterPosition(
+            val bounds =
+                LayoutRadialSecondaryDialGeometry.findSecondaryDialBounds(
                     secondaryParentData[index],
                     primaryDialSize.toFloat(),
                     secondaryDialSize,
                     primaryLayoutCenter,
                 )
-            val sizeOffset = IntOffset(placeable.width, placeable.height) / 2f
-            placeable.place(position.round() - sizeOffset)
+            placeable.place(bounds.topLeft.round())
         }
     }
 }

@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import gg.padkit.PadKit
 import gg.padkit.config.HapticFeedbackType
 import gg.padkit.controls.ControlAnalog
+import gg.padkit.controls.ControlAngularButton
 import gg.padkit.controls.ControlButton
 import gg.padkit.controls.ControlCross
 import gg.padkit.controls.ControlFaceButtons
@@ -61,8 +62,7 @@ private fun SampleGamePad() {
                     )
                 },
                 secondaryDials = {
-                    ControlButton(modifier = Modifier.radialPosition(120f), id = Id.Key(0))
-                    ControlButton(modifier = Modifier.radialPosition(90f), id = Id.Key(1))
+                    ControlAngularButton(modifier = Modifier.radialPosition(105f), id = Id.Key(0), spread = 30f)
                     ControlButton(modifier = Modifier.radialPosition(60f), id = Id.Key(2))
                     ControlAnalog(
                         modifier =
@@ -86,9 +86,8 @@ private fun SampleGamePad() {
                     )
                 },
                 secondaryDials = {
-                    ControlButton(modifier = Modifier.radialPosition(120f), id = Id.Key(3))
-                    ControlButton(modifier = Modifier.radialPosition(90f), id = Id.Key(4))
-                    ControlButton(modifier = Modifier.radialPosition(60f), id = Id.Key(5))
+                    ControlAngularButton(modifier = Modifier.radialPosition(75f), id = Id.Key(3), spread = 30f)
+                    ControlButton(modifier = Modifier.radialPosition(120f), id = Id.Key(5))
                     ControlAnalog(
                         modifier =
                             Modifier

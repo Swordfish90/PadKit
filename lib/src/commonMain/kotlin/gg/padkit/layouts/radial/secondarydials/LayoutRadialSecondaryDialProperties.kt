@@ -17,11 +17,20 @@
 
 package gg.padkit.layouts.radial.secondarydials
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
+import gg.padkit.geometry.AngularButtonGeometry
 
 internal data class LayoutRadialSecondaryDialProperties(
     val positionInDegrees: Float = 0f,
     val scale: Float = 1f,
+    val angularButton: AngularButtonData? = null,
     val distance: Float = 0f,
     val offset: Offset = Offset.Zero,
 )
+
+internal class AngularButtonData(val spread: Float) {
+    var geometry: AngularButtonGeometry? by mutableStateOf(null)
+}

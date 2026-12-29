@@ -18,6 +18,7 @@
 package gg.padkit.handlers
 
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import gg.padkit.ids.Id
 import gg.padkit.inputstate.InputState
 import gg.padkit.inputstate.setDigitalKeyIfPressed
@@ -37,6 +38,13 @@ internal class AnalogPointerHandler(
         var startPosition: Offset = Offset.Unspecified,
     )
 
+    override fun isInside(
+        position: Offset,
+        boundingBoxSize: Size,
+    ): Boolean {
+        return position.getDistanceSquared() <= 1f
+    }
+
     override fun handle(
         pointers: List<Pointer>,
         inputState: InputState,
@@ -53,6 +61,7 @@ internal class AnalogPointerHandler(
             pointers.isEmpty() -> {
                 analogData.pressed = false
                 analogData.startPosition = Offset.Unspecified
+
                 Result(
                     updateInputState(inputState, Offset.Unspecified, analogData.pressed),
                     emptySet(),
@@ -65,6 +74,7 @@ internal class AnalogPointerHandler(
                         analogData.startPosition.y - currentlyDraggedPointer.position.y,
                     )
                 val offsetValue = deltaPosition.coerceIn(Offset(-1f, -1f), Offset(1f, 1f))
+
                 Result(
                     updateInputState(inputState, GeometryUtils.mapCircleToSquare(offsetValue), analogData.pressed),
                     trackedIds,
